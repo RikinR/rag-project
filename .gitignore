@@ -1,0 +1,23 @@
+# Environment
+.env
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+venv/
+.venv/
+env/
+.python-version
+
+# Build artifacts / local vector store (regenerate with scripts)
+*.joblib
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+hr_policy_chunks.json

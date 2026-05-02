@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CompanyBrain - HR Policy Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">🧠</span>
+                    <span class="logo-text">CompanyBrain</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <button class="nav-btn active" id="newChatBtn">
+                    <span class="icon">➕</span>
+                    New Chat
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn-clear" id="clearHistoryBtn">
+                    <span class="icon">🗑️</span>
+                    Clear History
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="chat-header">
+                <h1>CompanyBrain HR Policy Assistant</h1>
+                <p class="subtitle">Ask me about HR policies, procedures, and regulations</p>
+            </header>
+
+            <!-- Messages Container -->
+            <div class="messages-container" id="messagesContainer">
+                <div class="welcome-message">
+                    <div class="welcome-icon">🧠</div>
+                    <h2>Welcome to CompanyBrain</h2>
+                    <p>Your AI-powered HR Policy Assistant</p>
+                    <div class="example-questions">
+                        <p class="label">Example questions you can ask:</p>
+                        <div class="examples">
+                            <button class="example-btn" onclick="sendMessage('What is the dress code policy?')">
+                                Dress Code Policy
+                            </button>
+                            <button class="example-btn" onclick="sendMessage('How many vacation days do employees get?')">
+                                Vacation Policy
+                            </button>
+                            <button class="example-btn" onclick="sendMessage('What is the overtime policy?')">
+                                Overtime Policy
+                            </button>
+                            <button class="example-btn" onclick="sendMessage('Tell me about sick leave policy')">
+                                Sick Leave
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <footer class="chat-footer">
+                <div class="input-wrapper">
+                    <textarea 
+                        id="messageInput" 
+                        class="message-input" 
+                        placeholder="Ask a question about HR policies..." 
+                        rows="1"
+                    ></textarea>
+                    <button class="send-btn" id="sendBtn" title="Send message">
+                        <span class="icon">➤</span>
+                    </button>
+                </div>
+                <p class="disclaimer">CompanyBrain uses your HR policy documents. Always verify important information with HR.</p>
+            </footer>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="confirmModal">
+    <div class="modal-box">
+        <div class="modal-icon">🗑️</div>
+        <h3 class="modal-title">Clear History</h3>
+        <p class="modal-desc">Are you sure you want to clear all conversation history? This cannot be undone.</p>
+        <div class="modal-actions">
+            <button class="modal-btn cancel" id="modalCancelBtn">Cancel</button>
+            <button class="modal-btn confirm" id="modalConfirmBtn">Yes, Clear</button>
+        </div>
+    </div>
+</div>
+
+    <!-- Loading Indicator -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <p>Thinking...</p>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
